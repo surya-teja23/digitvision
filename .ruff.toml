@@ -1,0 +1,40 @@
+extend-exclude = ["data", "checkpoints", "*.pth", "*.pt", ".venv"]
+
+target-version = "py312"
+
+extend-include = ["*.ipynb"]
+
+[lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (unused imports, undefined names)
+    "I",   # isort (import sorting)
+    "B",   # flake8-bugbear (common subtle bugs)
+    "UP",  # pyupgrade (modern Python syntax)
+    "SIM", # flake8-simplify
+    "NPY", # NumPy-specific rules
+    "RUF", # Ruff-specific rules
+]
+
+ignore = [
+    "E501",
+    "B008",
+]
+
+[lint.per-file-ignores]
+"*.ipynb" = [
+    "E402",
+    "B018",
+    "T201",
+    "F811",
+    "I001"
+]
+
+[lint.isort]
+known-first-party = ["src"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true

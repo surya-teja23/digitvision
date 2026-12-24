@@ -1,0 +1,32 @@
+name: digitvision
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DIGITVISION_DEVICE: cpu
+      DIGITVISION_MODEL_PATH: /app/models/saved/digitvision_cnn.pth
+    expose:
+      - "8000"
+    networks:
+      - digitvision-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - digitvision-network
+
+networks:
+  digitvision-network:
+    driver: bridge

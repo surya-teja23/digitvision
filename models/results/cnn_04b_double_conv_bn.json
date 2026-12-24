@@ -1,0 +1,322 @@
+{
+    "experiment_name": "cnn_04b_double_conv_bn",
+    "model_name": "MNISTCNN",
+    "dataset": "MNIST",
+    "recorded_at": "2026-12-21T07:55:19.150393+00:00",
+    "environment": {
+        "python": "3.12.16",
+        "torch": "2.11.0+cu128",
+        "torchvision": "0.26.0+cu128",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+    },
+    "dataset_config": {
+        "train_samples": 48000,
+        "val_samples": 12000,
+        "test_samples": 10000,
+        "train_mean": 0.13071513175964355,
+        "train_std": 0.30815574526786804
+    },
+    "model_config": {
+        "input_shape": [
+            1,
+            28,
+            28
+        ],
+        "out_channels": [
+            32,
+            64
+        ],
+        "conv_kernel_sizes": 3,
+        "paddings": 1,
+        "pool_kernel_sizes": 2,
+        "pool_strides": 2,
+        "hidden_dims": [
+            128
+        ],
+        "dropout": 0.25,
+        "num_classes": 10,
+        "batch_norm": true,
+        "convs_per_block": [
+            2,
+            2
+        ]
+    },
+    "training_config": {
+        "epochs": 8,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "optimizer": "AdamW",
+        "loss_function": "CrossEntropyLoss",
+        "augmentation": null,
+        "train_ratio": 0.8,
+        "seed": 42
+    },
+    "model_complexity": {
+        "total_parameters": 468202,
+        "trainable_parameters": 468202
+    },
+    "training_history": {
+        "train_losses": [
+            0.13491683436650784,
+            0.05510177255840972,
+            0.04136896713737709,
+            0.035508365087909624,
+            0.02842815171125888,
+            0.026068349537003085,
+            0.0231073223753192,
+            0.0215625021206021
+        ],
+        "train_accuracies": [
+            95.81458333333333,
+            98.30625,
+            98.77916666666667,
+            98.9125,
+            99.10833333333333,
+            99.20625,
+            99.22291666666666,
+            99.325
+        ],
+        "val_losses": [
+            0.1147905493179957,
+            0.0434688661750406,
+            0.03412880285379166,
+            0.036720031780811645,
+            0.0330582891581289,
+            0.026714236951161485,
+            0.03560582622206614,
+            0.03425111007286857
+        ],
+        "val_accuracies": [
+            96.575,
+            98.775,
+            99.01666666666667,
+            98.99166666666666,
+            99.09166666666667,
+            99.25,
+            99.01666666666667,
+            99.15
+        ],
+        "learning_rates": [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+        ]
+    },
+    "results": {
+        "best_epoch": 6,
+        "best_val_loss": 0.026714236951161485,
+        "best_val_accuracy": 99.25,
+        "val_error_rate": 0.75,
+        "val_macro_precision": 0.992460638834924,
+        "val_macro_recall": 0.9924593913882521,
+        "val_macro_f1": 0.9924548087544902,
+        "val_weighted_f1": 0.9925000976227658,
+        "val_misclassified_samples": 90,
+        "training_duration_seconds": 184.4709567000391
+    },
+    "validation_classification_report": {
+        "0": {
+            "precision": 0.9949537426408747,
+            "recall": 0.9957912457912458,
+            "f1-score": 0.9953723180479596,
+            "support": 1188.0
+        },
+        "1": {
+            "precision": 0.9948529411764706,
+            "recall": 0.9955849889624724,
+            "f1-score": 0.9952188304523722,
+            "support": 1359.0
+        },
+        "2": {
+            "precision": 0.9907640638119227,
+            "recall": 0.9866220735785953,
+            "f1-score": 0.9886887306242145,
+            "support": 1196.0
+        },
+        "3": {
+            "precision": 0.9975825946817083,
+            "recall": 0.9943775100401606,
+            "f1-score": 0.99597747385358,
+            "support": 1245.0
+        },
+        "4": {
+            "precision": 0.9888793840889649,
+            "recall": 0.9956933677863911,
+            "f1-score": 0.992274678111588,
+            "support": 1161.0
+        },
+        "5": {
+            "precision": 0.9905482041587902,
+            "recall": 0.9952516619183286,
+            "f1-score": 0.9928943628612033,
+            "support": 1053.0
+        },
+        "6": {
+            "precision": 0.9982713915298185,
+            "recall": 0.9905660377358491,
+            "f1-score": 0.9944037882049075,
+            "support": 1166.0
+        },
+        "7": {
+            "precision": 0.9883720930232558,
+            "recall": 0.9945397815912637,
+            "f1-score": 0.9914463452566097,
+            "support": 1282.0
+        },
+        "8": {
+            "precision": 0.9923273657289002,
+            "recall": 0.9889549702633815,
+            "f1-score": 0.9906382978723405,
+            "support": 1177.0
+        },
+        "9": {
+            "precision": 0.9880546075085325,
+            "recall": 0.9872122762148338,
+            "f1-score": 0.9876332622601279,
+            "support": 1173.0
+        },
+        "accuracy": 0.9925,
+        "macro avg": {
+            "precision": 0.992460638834924,
+            "recall": 0.9924593913882521,
+            "f1-score": 0.9924548087544902,
+            "support": 12000.0
+        },
+        "weighted avg": {
+            "precision": 0.9925104498142059,
+            "recall": 0.9925,
+            "f1-score": 0.9925000976227658,
+            "support": 12000.0
+        }
+    },
+    "validation_confusion_matrix": [
+        [
+            1183,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+        ],
+        [
+            0,
+            1353,
+            2,
+            1,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+        ],
+        [
+            0,
+            2,
+            1180,
+            2,
+            1,
+            0,
+            0,
+            7,
+            2,
+            2
+        ],
+        [
+            1,
+            0,
+            1,
+            1238,
+            0,
+            2,
+            0,
+            1,
+            1,
+            1
+        ],
+        [
+            0,
+            1,
+            0,
+            0,
+            1156,
+            0,
+            0,
+            0,
+            0,
+            4
+        ],
+        [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1048,
+            1,
+            0,
+            2,
+            1
+        ],
+        [
+            3,
+            0,
+            1,
+            0,
+            2,
+            2,
+            1155,
+            0,
+            3,
+            0
+        ],
+        [
+            1,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1275,
+            0,
+            2
+        ],
+        [
+            0,
+            0,
+            4,
+            0,
+            2,
+            3,
+            0,
+            1,
+            1164,
+            3
+        ],
+        [
+            0,
+            2,
+            1,
+            0,
+            6,
+            3,
+            0,
+            3,
+            0,
+            1158
+        ]
+    ],
+    "checkpoint": "models\\checkpoints\\cnn_04b_double_conv_bn_best.pth"
+}
