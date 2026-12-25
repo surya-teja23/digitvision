@@ -7,6 +7,7 @@ interface ModelInfoState {
   health: HealthResponse | null;
   modelInfo: ModelInfoResponse | null;
   isLoading: boolean;
+  isWaking: boolean;
   error: string | null;
 }
 
@@ -14,6 +15,7 @@ const INITIAL_STATE: ModelInfoState = {
   health: null,
   modelInfo: null,
   isLoading: true,
+  isWaking: false,
   error: null,
 };
 
@@ -25,6 +27,7 @@ async function fetchModelInfo(signal: AbortSignal): Promise<ModelInfoState> {
       health,
       modelInfo: null,
       isLoading: false,
+      isWaking: false,
       error: "The prediction model is unavailable.",
     };
   }
@@ -35,6 +38,7 @@ async function fetchModelInfo(signal: AbortSignal): Promise<ModelInfoState> {
     health,
     modelInfo,
     isLoading: false,
+    isWaking: false,
     error: null,
   };
 }
@@ -51,6 +55,12 @@ export function useModelInfo() {
   useEffect(() => {
     const controller = new AbortController();
 
+    const wakeTimer = window.setTimeout(() => {
+      if (!controller.signal.aborted) {
+        setState((prev) => (prev.isLoading ? { ...prev, isWaking: true } : prev));
+      }
+    }, 3000);
+
     fetchModelInfo(controller.signal)
       .then((result) => {
         if (!controller.signal.aborted) {
@@ -63,12 +73,17 @@ export function useModelInfo() {
             health: null,
             modelInfo: null,
             isLoading: false,
+            isWaking: false,
             error: getApiErrorMessage(error),
           });
         }
+      })
+      .finally(() => {
+        window.clearTimeout(wakeTimer);
       });
 
     return () => {
+      window.clearTimeout(wakeTimer);
       controller.abort();
     };
   }, [requestId]);

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pencil, Upload } from "lucide-react";
+import { Loader2, Pencil, Upload } from "lucide-react";
 
 import { DigitCanvas } from "@/components/DigitCanvas";
 import { Header } from "@/components/Header";
@@ -24,6 +24,7 @@ function App() {
   const {
     modelInfo,
     isLoading: isModelLoading,
+    isWaking,
     isAvailable,
     error: modelError,
     refresh,
@@ -41,6 +42,16 @@ function App() {
             Draw or upload a handwritten digit and let our convolutional neural network recognize it
             in real time.
           </p>
+
+          {isModelLoading && isWaking && (
+            <div className="inline-flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-2 text-sm text-muted-foreground">
+              <Loader2 className="size-4 animate-spin" />
+              <span>
+                Waking up the prediction server — free-tier cold starts typically take about a
+                minute.
+              </span>
+            </div>
+          )}
         </section>
 
         <section className="grid items-start gap-6 lg:grid-cols-2">
